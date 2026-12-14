@@ -1,8 +1,0 @@
-<?xml version="1.0"?>
-<phpunit bootstrap="vendor/autoload.php" cacheDirectory=".phpunit.cache" failOnWarning="true" failOnRisky="true">
-    <testsuites>
-        <testsuite name="NETOPIA">
-            <directory>tests</directory>
-        </testsuite>
-    </testsuites>
-</phpunit>

@@ -22,13 +22,15 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, mbstring, openssl, xmlwriter
-          coverage: none
+          extensions: ast, dom, mbstring, openssl, xmlwriter
+          coverage: xdebug
           tools: composer:v2
       - run: composer validate --strict
       - run: composer install --prefer-dist --no-interaction --no-progress
       - run: composer audit
       - run: composer check
+      - run: composer check:skeleton
+      - run: composer test
       - name: Install from GitHub in a clean Composer project
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |

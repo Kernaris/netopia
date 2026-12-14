@@ -10,7 +10,7 @@ final class NetopiaException extends RuntimeException
 {
     public function __construct(
         string $message,
-        public readonly bool $startMayHaveSucceeded = false,
+        public readonly bool $startMayHaveSucceeded,
         public readonly ?int $httpStatus = null,
         public readonly ?string $providerCode = null,
     ) {

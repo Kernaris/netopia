@@ -1,13 +1,30 @@
 {
-    "name": "kernaris/netopia",
-    "description": "Hosted NETOPIA Payments API v2 integration for PHP.",
-    "type": "library",
-    "license": "MIT",
-    "homepage": "https://github.com/Kernaris/netopia",
-    "authors": [
+    "authors" : [
         {"name": "Kernaris", "homepage": "https://github.com/Kernaris"}
     ],
-    "keywords": ["netopia", "payments", "hosted-checkout"],
+    "autoload" : {
+        "psr-4" : {
+            "Kernaris\\" : "src/Kernaris/"
+        }
+    },
+    "autoload-dev" : {
+        "psr-4" : {
+            "Tests\\Unit\\" : "tests/Unit/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "description" : "Hosted NETOPIA Payments API v2 integration for PHP.",
+    "homepage" : "https://github.com/Kernaris/netopia",
+    "keywords" : [
+        "component",
+        "netopia"
+    ],
+    "license" : "MIT",
+    "name" : "kernaris/netopia",
     "require": {
         "php": "^8.4",
         "ext-filter": "*",
@@ -18,35 +35,43 @@
         "psr/http-message": "^2.0"
     },
     "require-dev": {
-        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
         "guzzlehttp/psr7": "^2.8",
-        "phpstan/phpstan": "^2.1",
+        "pds/skeleton": "^1",
+        "phan/phan": "^6",
+        "php-parallel-lint/php-parallel-lint": "^1",
+        "php-parallel-lint/php-console-highlighter": "^1",
+        "phpmd/phpmd": "^3",
+        "phpstan/phpstan-deprecation-rules": "^2",
+        "phpstan/phpstan-strict-rules": "^2",
+        "phpstan/phpstan-phpunit": "^2",
+        "phpstan/phpstan" : "^2",
         "phpunit/phpunit": "^13",
         "slevomat/coding-standard": "^8",
-        "squizlabs/php_codesniffer": "^4",
-        "webservco/coding-standards": "^2.4",
-        "webservco/component-common": "^2.3"
-    },
-    "autoload": {
-        "psr-4": {
-            "Kernaris\\Netopia\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Kernaris\\Netopia\\Tests\\Unit\\": "tests/Unit/"
-        }
-    },
-    "config": {
-        "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
-        },
-        "sort-packages": true
+        "squizlabs/php_codesniffer" : "^4",
+        "vimeo/psalm": "^6",
+        "webservco/coding-standards": "^2",
+        "webservco/component-common": "^2"
     },
     "scripts": {
-        "check:coding": "phpcs",
-        "check:types": "phpstan analyse --no-progress",
-        "test": "phpunit",
-        "check": ["@check:coding", "@check:types", "@test"]
-    }
+        "check:lint": "vendor/bin/parallel-lint bin config public resources src tests",
+        "check:phan": "vendor/bin/phan --config-file vendor/webservco/coding-standards/phan/config.php",
+        "check:phpcs": "vendor/bin/phpcs --standard=phpcs.xml.dist --extensions=php -sp bin config public resources src tests",
+        "check:phpmd": "vendor/bin/phpmd analyze --no-progress --format json --ruleset vendor/webservco/coding-standards/phpmd/phpmd-rule-set.xml bin config public resources src tests",
+        "check:phpstan": "vendor/bin/phpstan analyse bin config public resources src tests --ansi -c vendor/webservco/coding-standards/phpstan/phpstan.neon",
+        "check:psalm": "vendor/bin/psalm --config=vendor/webservco/coding-standards/psalm/psalm.xml --no-diff",
+        "check:skeleton": "vendor/bin/pds-skeleton validate .",
+        "check": [
+            "@check:lint",
+            "@check:phpcs",
+            "@check:phpstan",
+            "@check:phpmd",
+            "@check:psalm",
+            "@check:phan"
+        ],
+        "c": "@check",
+        "fix:phpcs": "vendor/bin/phpcbf --standard=phpcs.xml.dist --extensions=php -sp bin config public resources src tests",
+        "test" : "XDEBUG_MODE=coverage vendor/bin/phpunit --colors=always --configuration vendor/webservco/coding-standards/phpunit/phpunit-13.xml",
+        "test:dox" : "@test --testdox"
+    },
+    "type" : "library"
 }

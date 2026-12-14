@@ -3,7 +3,6 @@
 composer.lock
 config/.env.ini
 vendor/
-/.phpunit.cache/
 /.env
 /.env.*
 /auth.json

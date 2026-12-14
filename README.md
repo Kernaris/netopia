@@ -92,13 +92,17 @@ Acknowledge supported notifications after your application has persisted them or
 
 ## Development and release
 
+The development checks use the WebServCo component skeleton's scripts and shared rules. Install PHP with the AST extension for Phan and Xdebug for PHPUnit coverage, or use the included DDEV configuration.
+
 ```sh
 composer install
 composer validate --strict
 composer check
+composer check:skeleton
+composer test
 ```
 
-The same commands run under PHP 8.4 and 8.5 in GitHub Actions. The tests use synthetic requests, responses and signing keys. The first release requires an authorized merchant sandbox run for hosted checkout, 3-D Secure, approval, decline, status and IPNs. Wallets, installments and bank payments depend on merchant configuration and provider verification. Refunds are planned after the provider contract is proven.
+`composer check` runs Parallel Lint, PHP_CodeSniffer, PHPStan, PHPMD, Psalm, and Phan. The tests use synthetic requests, responses and signing keys. The first release requires an authorized merchant sandbox run for hosted checkout, 3-D Secure, approval, decline, status and IPNs. Wallets, installments and bank payments depend on merchant configuration and provider verification. Refunds are planned after the provider contract is proven.
 
 ## Credits
 
@@ -106,6 +110,7 @@ The same commands run under PHP 8.4 and 8.5 in GitHub Actions. The tests use syn
 - **NETOPIA Payments** for the payments service, specification and public SDK used as a reference. [NETOPIA API specification](https://secure.sandbox.netopia-payments.com/spec) · [NETOPIA PHP SDK](https://packagist.org/packages/netopia/payment2)
 - **PHP-FIG** for the [PSR-7](https://www.php-fig.org/psr/psr-7/), [PSR-17](https://www.php-fig.org/psr/psr-17/) and [PSR-18](https://www.php-fig.org/psr/psr-18/) interfaces. **Neuman Vong, Anant Narayanan and contributors** for [PHP-JWT](https://packagist.org/packages/firebase/php-jwt).
 - **Tooling maintainers and contributors** for [PHP_CodeSniffer](https://github.com/PHPCSStandards/PHP_CodeSniffer), [Slevomat Coding Standard](https://github.com/slevomat/coding-standard), the [Composer installer](https://github.com/PHPCSStandards/composer-installer), [PHPStan](https://github.com/phpstan/phpstan), [PHPUnit](https://github.com/sebastianbergmann/phpunit) and [Guzzle PSR-7](https://github.com/guzzle/psr7).
+- **Project layout and analysis tooling** from PDS Skeleton, PHP Parallel Lint, PHPMD, Psalm and Phan. [PDS Skeleton](https://github.com/php-pds/skeleton) · [PHP Parallel Lint](https://github.com/php-parallel-lint/PHP-Parallel-Lint) · [PHPMD](https://github.com/phpmd/phpmd) · [Psalm](https://github.com/vimeo/psalm) · [Phan](https://github.com/phan/phan)
 
 ## License
 
