@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<ruleset name="Kernaris NETOPIA">
+    <file>src</file>
+    <file>tests</file>
+    <arg name="extensions" value="php"/>
+    <rule ref="./vendor/webservco/component-common/.phpcs/php-coding-standard.xml">
+        <exclude name="SlevomatCodingStandard.Complexity.Cognitive"/>
+        <exclude name="SlevomatCodingStandard.Files.FileLength"/>
+        <exclude name="SlevomatCodingStandard.Functions.FunctionLength"/>
+        <exclude name="SlevomatCodingStandard.TypeHints.DisallowMixedTypeHint"/>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Files.TypeNameMatchesFileName">
+        <properties>
+            <property name="rootNamespaces" type="array">
+                <element key="src" value="Kernaris\Netopia"/>
+                <element key="tests/Unit" value="Kernaris\Netopia\Tests\Unit"/>
+            </property>
+        </properties>
+    </rule>
+</ruleset>
